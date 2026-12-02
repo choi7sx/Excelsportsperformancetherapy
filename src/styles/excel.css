@@ -403,6 +403,64 @@ h3 {
   color: var(--lighter-blue);
 }
 
+.first-visit-section {
+  background: var(--surface);
+}
+.first-visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+.first-visit-steps {
+  margin: 36px 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: first-visit-step;
+}
+.first-visit-steps li {
+  counter-increment: first-visit-step;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  line-height: 1.65;
+}
+.first-visit-steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.first-visit-steps li::before {
+  content: counter(first-visit-step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+}
+.first-visit-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.first-visit-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.first-visit-photos img:last-child {
+  margin-top: 48px;
+}
+
 .ethan-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -911,7 +969,8 @@ dialog h2 {
     height: 470px;
   }
   .ethan-grid,
-  .faq-grid {
+  .faq-grid,
+  .first-visit-grid {
     gap: 50px;
   }
   .footer-top {
@@ -959,9 +1018,13 @@ dialog h2 {
   .hero-actions {
     gap: 10px 18px;
   }
-  .faq-grid {
+  .faq-grid,
+  .first-visit-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .first-visit-photos img:last-child {
+    margin-top: 32px;
   }
   .section-intro > p {
     max-width: 460px;

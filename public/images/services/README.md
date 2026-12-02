@@ -1,8 +1,8 @@
-# Service hero photos
+# Service page photos
 
-Locally hosted WebP images, cropped to 960 × 1100. Image paths and alt text are configured in `src/data/service-guides.ts`.
+Practice photos taken by Dr. Ethan Coghill at the Old Hickory practice and supplied December 2, 2026. Image paths and alt text are configured in `src/data/service-guides.ts`.
 
-- `recovery-care.webp`: derived from the existing user-supplied `public/images/ethan-care.webp` treatment photo. Used for Recovery Care, Golf Performance, and Focused Rehab.
-- `performance-training.webp`: placeholder by Victor Freitas on [Pexels](https://www.pexels.com/photo/man-using-barbell-2261482/).
+- Hero photos (`chiropractic.webp`, `injury-rehab.webp`, `personal-training.webp`) are cropped to 960 × 1100. After replacing one, run `npm run optimize:images` to regenerate its 480- and 720-pixel-wide variants.
+- Photo rows (`chiropractic-*.webp` in “What your care can include” and `training-*.webp` in “What sessions look like”) are 720 × 960. On phones, a row of three stacks as landscape crops; adjust each crop with that photo's `position` value in `service-guides.ts`.
 
-Stock photos were downloaded September 10, 2026 and are covered by the [Pexels license](https://www.pexels.com/license/). They illustrate the services and do not depict Excel staff or patients. Replace them with practice photography when available.
+Patients appear in these photos. Alt text describes them generically, without names.
