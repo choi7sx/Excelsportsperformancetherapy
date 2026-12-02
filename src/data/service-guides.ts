@@ -1,4 +1,12 @@
 // Service-page copy is separate from the short homepage service summaries.
+// Photos in rows are 720 × 960 WebP files; `position` sets object-position for
+// the landscape crop used on phones when a row stacks.
+export interface ServicePhoto {
+  src: string;
+  alt: string;
+  position?: string;
+}
+
 export interface ServiceGuide {
   heroImage: { src: string; alt: string };
   overview?: string;
@@ -7,16 +15,17 @@ export interface ServiceGuide {
   fitEmphasis?: string;
   included?: string;
   includedEmphasis?: string;
-  bodySections?: { title: string; items: string[] }[];
+  bodySections?: { title: string; items: string[]; photos?: ServicePhoto[] }[];
   includedItems?: string[];
   includedNote?: string;
+  includedPhotos?: ServicePhoto[];
 }
 
 export const serviceGuides: Record<string, ServiceGuide> = {
   "recovery-care": {
     heroImage: {
-      src: "/images/services/recovery-care.webp",
-      alt: "Dr. Ethan Coghill providing hands-on neck care to a patient.",
+      src: "/images/services/chiropractic.webp",
+      alt: "Dr. Ethan Coghill adjusting a patient lying face down on a treatment table.",
     },
     included: "Your treatment is tailored to your pain, movement limitations, and goals. Care may include:",
     includedItems: [
@@ -28,11 +37,28 @@ export const serviceGuides: Record<string, ServiceGuide> = {
       "Exercise",
     ],
     includedNote: "The combination depends on your assessment and specific needs.",
+    includedPhotos: [
+      {
+        src: "/images/services/chiropractic-dry-needling.webp",
+        alt: "Dr. Ethan Coghill dry needling a patient’s neck.",
+        position: "center 62%",
+      },
+      {
+        src: "/images/services/chiropractic-arm-mobility.webp",
+        alt: "Dr. Ethan Coghill working on a patient’s shoulder mobility on the treatment table.",
+        position: "center 55%",
+      },
+      {
+        src: "/images/services/chiropractic-ball-exercise.webp",
+        alt: "Dr. Ethan Coghill coaching a patient through a ball exercise.",
+        position: "center 62%",
+      },
+    ],
   },
   "focused-rehab": {
     heroImage: {
-      src: "/images/services/recovery-care.webp",
-      alt: "Dr. Ethan Coghill providing hands-on neck care to a patient.",
+      src: "/images/services/injury-rehab.webp",
+      alt: "Dr. Ethan Coghill coaching a patient through a hex bar lift.",
     },
     overview: "Personalized rehab. A full hour with Dr. Ethan.",
     fit: [
@@ -94,8 +120,8 @@ export const serviceGuides: Record<string, ServiceGuide> = {
   },
   "performance-training": {
     heroImage: {
-      src: "/images/services/performance-training.webp",
-      alt: "An athlete preparing to lift a barbell during a strength training session.",
+      src: "/images/services/personal-training.webp",
+      alt: "Dr. Ethan Coghill coaching a patient through a kneeling landmine press.",
     },
     overview: "This is for you if:",
     hideFitPrompt: true,
@@ -121,6 +147,16 @@ export const serviceGuides: Record<string, ServiceGuide> = {
           "Proper form guidance and injury aware modifications",
           "Between session programming so you know what to do for the rest of the week",
           "Community and good vibes",
+        ],
+        photos: [
+          {
+            src: "/images/services/training-rack.webp",
+            alt: "A squat rack, barbell, and adjustable bench in the training space.",
+          },
+          {
+            src: "/images/services/training-landmine.webp",
+            alt: "Dr. Ethan Coghill watching a patient perform a single-leg landmine exercise.",
+          },
         ],
       },
     ],

@@ -1,0 +1,23 @@
+---
+import type { ServicePhoto } from "../data/service-guides";
+
+interface Props {
+  photos: ServicePhoto[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="service-photos" data-count={photos.length}>
+  {photos.map((photo) => (
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      width="720"
+      height="960"
+      loading="lazy"
+      decoding="async"
+      style={photo.position ? `--photo-position: ${photo.position}` : undefined}
+    />
+  ))}
+</div>

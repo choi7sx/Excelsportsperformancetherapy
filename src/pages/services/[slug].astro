@@ -2,6 +2,7 @@
 import Layout from "../../layouts/ExcelLayout.astro";
 import Icon from "../../components/ExcelIcon.astro";
 import PatientReviews from "../../components/PatientReviews.astro";
+import ServicePhotos from "../../components/ServicePhotos.astro";
 import { services, bookingLinkAttrs, bookingUrl, consultUrl } from "../../data/excel";
 import { serviceGuides } from "../../data/service-guides";
 import "../../styles/service-pages.css";
@@ -95,6 +96,7 @@ const schema = {
             <section class="service-body-section" aria-labelledby={`service-body-section-${index}`}>
               <h3 id={`service-body-section-${index}`}>{category.title}</h3>
               <ul>{category.items.map((item) => <li>{item}</li>)}</ul>
+              {category.photos && <ServicePhotos photos={category.photos} />}
             </section>
           ))}
         </div>
@@ -113,6 +115,7 @@ const schema = {
           <ul>{guide.includedItems.map((item) => <li>{item}</li>)}</ul>
         )}
         {guide.includedNote && <p>{guide.includedNote}</p>}
+        {guide.includedPhotos && <ServicePhotos photos={guide.includedPhotos} />}
       </aside>}
     </section>
 
